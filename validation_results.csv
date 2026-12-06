@@ -1,0 +1,5 @@
+Pipeline,Validation MAE,Validation RMSE,Validation Bias,Validation F1 (işaretçi),Ortalama süre (s),Karmaşıklık (adım),Açıklama,Seçim
+Baseline,6.8,7.925,-6.8,0.313,0.0543,2,Otsu + bağlı bileşen (sabit),
+Pipeline A,2.4,2.449,-2.4,0.786,0.0537,6,Aşamalı deneylerde seçilen en iyi zincir,
+Pipeline B,2.0,2.0,-2.0,0.77,0.2861,7,A ile aynı + distance transform watershed,✓ Nihai
+Pipeline C,2.2,2.324,-2.2,0.782,0.0693,6,"A ile aynı, segmentasyon: K-means k=2",
