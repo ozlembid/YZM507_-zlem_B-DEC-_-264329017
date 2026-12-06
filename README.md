@@ -85,7 +85,11 @@ Bölüm 12 bittikten sonra, Bölüm 13'ü çalıştırmadan önce kilit dosyalar
 git add -A && git commit -m "Kilit: nihai pipeline ve test tahminleri (test referansları okunmadan)" && git push
 ```
 `test_predictions_locked.csv` içinde `final_pipeline.json` dosyasının SHA-256 özeti saklanır. Bölüm 13, JSON
-sonradan değiştirilmişse çalışmayı reddeder. Kilitli tahmin dosyası varken Bölüm 12 yeniden çalıştırılamaz.
+sonradan değiştirilmişse çalışmayı reddeder.
+
+**Repo baştan çalıştırılırsa:** kilit dosyaları zaten var olduğu için Bölüm 11 `final_pipeline.json` dosyasının, Bölüm 12 de
+`test_predictions_locked.csv` dosyasının üzerine yazmaz. Bunun yerine yeniden üretilen nihai pipeline'ın ve 15 test tahmininin
+kilitli dosyalarla birebir aynı olduğunu kontrol eder ve sonucu yazdırır. Böylece notebook hata vermeden sonuna kadar çalışır.
 
 ## Yöntem özeti
 

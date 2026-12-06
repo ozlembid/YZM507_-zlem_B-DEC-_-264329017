@@ -1324,19 +1324,32 @@ def step4_validate_and_freeze(selected: pd.DataFrame, cand: dict | None = None) 
         "match_reference": cand["match_reference"],
         "software_versions": _versions(),
     }
+    print(df.to_string(index=False))
+    if TEST_LOCKED_CSV.exists() and FINAL_PIPELINE_JSON.exists():
+        # Kilit commit'inden sonra (ör. repo baştan çalıştırılırken) kilitli dosya üzerine YAZILMAZ;
+        # yeniden üretilen seçimin kilitli seçimle aynı olduğu doğrulanır.
+        locked = json.load(open(FINAL_PIPELINE_JSON, encoding="utf-8"))
+        same = all(_jsonable(locked[k]) == _jsonable(final[k])
+                   for k in ("final_pipeline", "baseline", "match_reference"))
+        if not same:
+            raise RuntimeError("Yeniden üretilen nihai pipeline, kilitli final_pipeline.json ile aynı değil!")
+        print(f"\nNihai pipeline: {winner}. Kilit mevcut: {FINAL_PIPELINE_JSON.name} değiştirilmedi; "
+              "yeniden üretilen seçim kilitli seçimle aynı ✓")
+        return df
     with open(FINAL_PIPELINE_JSON, "w", encoding="utf-8") as f:
         json.dump(final, f, ensure_ascii=False, indent=2)
-    print(df.to_string(index=False))
     print(f"\nNihai pipeline: {winner} -> {FINAL_PIPELINE_JSON.name} kaydedildi")
     return df
+
+
+def _jsonable(x):
+    return json.loads(json.dumps(x))
 
 
 # ------------------------------------------------------------------ Bölüm 12
 def step5_predict_test_locked(selected: pd.DataFrame) -> pd.DataFrame:
     """Kilitli test tahmini. Bu fonksiyon test referans dosyalarını OKUMAZ
     (load_group(..., with_reference=False))."""
-    if TEST_LOCKED_CSV.exists():
-        raise RuntimeError(f"{TEST_LOCKED_CSV.name} zaten var. Kilitli tahminler değiştirilemez.")
     ddir = _ddir()
     final = json.load(open(FINAL_PIPELINE_JSON, encoding="utf-8"))
     ctx = make_ctx(ddir, final["match_reference"])
@@ -1351,6 +1364,19 @@ def step5_predict_test_locked(selected: pd.DataFrame) -> pd.DataFrame:
                      "baseline_time_s": round(tb, 4), "final_time_s": round(tf, 4)})
     df = pd.DataFrame(rows)
     df["final_pipeline_sha256"] = _sha256(FINAL_PIPELINE_JSON)
+    if TEST_LOCKED_CSV.exists():
+        # Kilitli tahminler değiştirilmez: yeniden hesaplanan tahminler kilitli dosyayla karşılaştırılır.
+        locked = pd.read_csv(TEST_LOCKED_CSV, dtype={"sequence": str})
+        if not (locked.final_pipeline_sha256 == df.final_pipeline_sha256.iloc[0]).all():
+            raise RuntimeError("final_pipeline.json kilitten sonra değişmiş!")
+        cols = ["frame", "baseline_pred", "final_pred"]
+        same = locked[cols].reset_index(drop=True).equals(df[cols].reset_index(drop=True))
+        print(locked.to_string(index=False))
+        if not same:
+            raise RuntimeError("Yeniden hesaplanan test tahminleri kilitli dosyayla aynı değil!")
+        print(f"\n{TEST_LOCKED_CSV.name} zaten kilitli, değiştirilmedi. "
+              "Yeniden hesaplanan 15 tahmin kilitli tahminlerle birebir aynı ✓")
+        return locked
     df.to_csv(TEST_LOCKED_CSV, index=False)
     print(df.to_string(index=False))
     print("\n>>> ŞİMDİ GitHub'a ayrı bir commit at (README'deki 'Kilit commit'i' adımı). <<<")
