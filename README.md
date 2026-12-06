@@ -58,6 +58,9 @@ jupyter notebook main.ipynb
 | 14 | zamansal analiz | `results/fig5_temporal_counts.png` |
 | — | rapor tabloları | `results/report_tables.md` |
 
+
+> **Not:** Notebook ek çıktıları `results/` klasörüne yazar. Bu repoda aynı dosyalar `result/` klasöründe tutulmaktadır.
+
 ## Repo yapısı
 
 ```
@@ -107,6 +110,6 @@ sonradan değiştirilmişse çalışmayı reddeder. Kilitli tahmin dosyası vark
 | `final_pipeline.json` | Nihai pipeline ve baseline konfigürasyonu, yazılım sürümleri |
 | `test_predictions_locked.csv` | Test referansları okunmadan kaydedilen tahminler |
 | `test_results.csv` | Test kareleri: gerçek sayı, tahminler, mutlak hatalar |
-| `results/test_summary.csv` | MAE, RMSE, Bias, Exact-count Accuracy, süre |
+| `result/test_summary.csv` | MAE, RMSE, Bias, Exact-count Accuracy, süre |
 | `results/fig*.png` | Veri seti görüntüsü içermeyen grafikler (Şekil 1, 5, deney grafiği). GitHub'a girer |
 | `results/img_*.png` | Veri seti görüntüsü içeren şekiller (Şekil 2, 3, 4, 6). **Git'e girmez**, yalnızca raporda kullanılır |
