@@ -29,15 +29,16 @@ ile karşılaştırılır ve zamansal sayım analizi yapılır.
 
 ### Yerel Jupyter (önerilen)
 ```bash
-git clone https://github.com/ozlembid/REPO_ADI.git
-cd REPO_ADI
+git clone https://github.com/ozlembid/YZM507_-zlem_B-DEC-_-264329017.git
+
+cd YZM507_-zlem_B-DEC-_-264329017
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter notebook main.ipynb
 ```
 
 ### Google Colab
-1. Colab'da File → Open notebook → GitHub sekmesi → `ozlembid/REPO_ADI` → `main.ipynb`. İlk hücredeki `REPO_URL` değişkenine repo adresini yazın.
+1. Colab'da File → Open notebook → GitHub sekmesi → `ozlembid/YZM507_-zlem_B-DEC-_-264329017` → `main.ipynb`. 
 2. Hücreleri sırayla çalıştırın. İlk hücre repoyu klonlar ve gereksinimleri kurar.
 
 ## Çalıştırma sırası
