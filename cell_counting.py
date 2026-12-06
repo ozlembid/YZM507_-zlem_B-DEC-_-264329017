@@ -165,7 +165,14 @@ def tra_path(ddir: Path, seq: str, t: int) -> Path:
 
 
 def read_image(path: Path) -> np.ndarray:
-    img = tifffile.imread(str(path))
+    """TIFF okur. GOWT1 dosyaları LZW sıkıştırmalıdır; tifffile bunun için 'imagecodecs'
+    paketine ihtiyaç duyar. Paket yoksa OpenCV ile (veri tipi korunarak) okunur."""
+    try:
+        img = tifffile.imread(str(path))
+    except ValueError:
+        img = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+        if img is None:
+            raise
     return np.squeeze(img)
 
 

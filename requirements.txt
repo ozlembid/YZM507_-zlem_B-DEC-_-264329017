@@ -8,6 +8,7 @@ scikit-image>=0.21
 pandas>=2.0
 matplotlib>=3.7
 tifffile>=2023.1
+imagecodecs>=2023.1   # GOWT1 TIFF dosyaları LZW sıkıştırmalı
 nbformat>=5.9
 ipykernel
 jupyter
